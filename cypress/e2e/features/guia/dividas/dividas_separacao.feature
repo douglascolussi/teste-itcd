@@ -64,4 +64,3 @@ Funcionalidade: Rateio e Percentual de Dívida entre Separando e Separanda
     Dado que existe uma dívida salva com "Ambos" e percentuais "40,00%" / "60,00%"
     Quando o usuário abrir a edição do item
     Então o sistema deve exibir os percentuais salvos ("40,00%" / "60,00%") e não sobrescrevê-los com o padrão
-

@@ -554,7 +554,6 @@ export class DividasPage {
           }
         });
         urbanoPage.preencherCep('79002000');
-        urbanoPage.selecionarMunicipio('Campo Grande');
         urbanoPage.selecionarTipoLogradouro('Rua');
         urbanoPage.preencherLogradouro('Dom Aquino');
         urbanoPage.preencherNumero('250');

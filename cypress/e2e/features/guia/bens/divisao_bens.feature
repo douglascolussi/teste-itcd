@@ -68,6 +68,7 @@ Funcionalidade: Divisão do Bem para os Herdeiros e Direito de Meação (Causa M
   Cenário: Aplicar regras de meação da comunhão parcial para união estável ou regime de participação final nos aquestos
     Dado que o falecido vivia em união estável ou regime de participação final nos aquestos
     Quando o declarante seleciona o regime correspondente
+    E o declarante adiciona um bem selecionado como comum
     Então o sistema deve aplicar as mesmas regras de meação da comunhão parcial de bens, considerando 50% sobre os bens classificados como comuns
 
   @meacao_uniao_estavel @bens_comuns

@@ -9,7 +9,11 @@ export class OutrosPage {
   }
 
   clicarAdicionarBem() {
-    cy.get(el.btnAdicionarBem, { timeout: 10000 }).should('be.visible').click({ force: true });
+    cy.get('body').then(($body) => {
+      if (!$body.find(el.selectEspecieDoBem).is(':visible')) {
+        cy.get(el.btnAdicionarBem, { timeout: 10000 }).should('be.visible').click({ force: true });
+      }
+    });
     cy.get(el.selectEspecieDoBem, { timeout: 10000 }).should('be.visible');
   }
 

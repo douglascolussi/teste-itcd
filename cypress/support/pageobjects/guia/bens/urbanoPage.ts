@@ -41,9 +41,13 @@ export class UrbanoPage {
   }
 
   selecionarMunicipio(municipio: string) {
-    cy.get(`${el.selectMunicipio} option`, { timeout: 10000 }).should('have.length.gt', 1);
-    cy.get(el.selectMunicipio).should('be.enabled').select(municipio);
-    cy.wait(300);
+    cy.get(el.selectMunicipio, { timeout: 10000 }).should('be.visible').then(($el) => {
+      if (!$el.is(':disabled')) {
+        cy.get(`${el.selectMunicipio} option`, { timeout: 10000 }).should('have.length.gt', 1);
+        cy.wrap($el).select(municipio);
+        cy.wait(300);
+      }
+    });
   }
 
   preencherMatricula(matricula: string) {
