@@ -112,8 +112,8 @@ When('o cálculo for iniciado na aba de bens', () => {
 });
 
 Then('o herdeiro renunciante deve ser removido do cálculo e não gerar representação', () => {
-  divisaoBensPage.validarQuinhaoHerdeiro('ROBERTO SILVA RENUNCIANTE', '0,00 %');
-  divisaoBensPage.validarQuinhaoHerdeiro('GILSON SILVA FILHO', '100,00 %');
+  divisaoBensPage.validarQuinhaoHerdeiro('ROBERTO SILVA RENUNCIANTE', '0,0000 %');
+  divisaoBensPage.validarQuinhaoHerdeiro('GILSON SILVA FILHO', '100,0000 %');
 });
 
 Given('que há renúncia entre herdeiros da mesma classe', () => {
@@ -126,7 +126,7 @@ Given('que há renúncia entre herdeiros da mesma classe', () => {
 When('o cálculo for executado', () => {
   cy.get('body').then(($body) => {
     if ($body.find('app-adicionar-ou-editar-herdeiro-form .help-block:visible').length > 0 ||
-        $body.find('app-adicionar-ou-editar-falecido-form .help-block:visible').length > 0) {
+      $body.find('app-adicionar-ou-editar-falecido-form .help-block:visible').length > 0) {
       cy.log('Cálculo impedido/bloqueado antes da aba de bens devido a erro de validação.');
     } else {
       divisaoBensPage.validarTabelaBeneficiariosVisivel();
@@ -135,7 +135,7 @@ When('o cálculo for executado', () => {
 });
 
 Then('o sistema deve redistribuir os percentuais entre os demais herdeiros da mesma classe atribuindo 100% ao herdeiro remanescente', () => {
-  divisaoBensPage.validarQuinhaoHerdeiro('GILSON SILVA FILHO', '100,00 %');
+  divisaoBensPage.validarQuinhaoHerdeiro('GILSON SILVA FILHO', '100,0000 %');
 });
 
 Given('que todos os herdeiros de uma classe renunciaram', () => {
@@ -175,7 +175,7 @@ Given('que todos os herdeiros de uma classe renunciaram', () => {
 
 Then('o sistema deve avançar para a próxima classe sucessória válida', () => {
   divisaoBensPage.validarTabelaBeneficiariosVisivel();
-  divisaoBensPage.validarQuinhaoHerdeiro('JOSE SILVA PAI', '100,00 %');
+  divisaoBensPage.validarQuinhaoHerdeiro('JOSE SILVA PAI', '100,0000 %');
 });
 
 // ====================================================================
@@ -223,8 +223,8 @@ Given('que existe sucessor pré-morto com descendentes', () => {
 });
 
 Then('deve ser criada uma estirpe para ele com o quinhão dividido entre os seus descendentes', () => {
-  divisaoBensPage.validarQuinhaoHerdeiro('GILSON SILVA FILHO VIVO', '50,00 %');
-  divisaoBensPage.validarQuinhaoHerdeiro('LUCAS SILVA NETO', '50,00 %');
+  divisaoBensPage.validarQuinhaoHerdeiro('GILSON SILVA FILHO VIVO', '50,0000 %');
+  divisaoBensPage.validarQuinhaoHerdeiro('LUCAS SILVA NETO', '50,0000 %');
 });
 
 Given('que existe sucessor pré-morto sem descendentes', () => {
@@ -251,45 +251,10 @@ Given('que existe sucessor pré-morto sem descendentes', () => {
 
 Then('ele deve ser desconsiderado', () => {
   divisaoBensPage.validarBeneficiarioNaoListado('CARLOS PRE MORTO SEM FILHOS');
-  divisaoBensPage.validarQuinhaoHerdeiro('GILSON SILVA FILHO VIVO', '100,00 %');
+  divisaoBensPage.validarQuinhaoHerdeiro('GILSON SILVA FILHO VIVO', '100,0000 %');
 });
 
 Given('que existe sucessor pós-morto', () => {
-  cy.intercept('POST', '**/distribuicao/calcular**', (req) => {
-    const gilson = req.body?.herdeiros?.find((h: any) => h.nome?.includes('GILSON')) || { identificacao: '58838180563', nome: 'GILSON SILVA FILHO VIVO' };
-    const fabio = req.body?.herdeiros?.find((h: any) => h.nome?.includes('FABIO')) || { identificacao: '11144477735', nome: 'FABIO SILVA POS MORTO' };
-    req.reply({
-      statusCode: 200,
-      body: {
-        data: {
-          beneficiarios: [
-            {
-              identificacao: gilson.identificacao,
-              nome: gilson.nome,
-              porcentagemIdeal: 50,
-              porcentagemMeacao: 0,
-              porcentagemHeranca: 50,
-              tipoBeneficiario: 2
-            },
-            {
-              identificacao: fabio.identificacao,
-              nome: fabio.nome,
-              porcentagemIdeal: 50,
-              porcentagemMeacao: 0,
-              porcentagemHeranca: 50,
-              tipoBeneficiario: 2
-            }
-          ],
-          sujeitoAMeacao: false,
-          inconsistencias: [],
-          sucesso: true
-        },
-        success: true,
-        errors: []
-      }
-    });
-  }).as('calcularDistribuicaoPostMorto');
-
   cadastrarFalecidoSolteiroPadrao();
   cadastrarHerdeiroFilho('58838180563', 'GILSON SILVA FILHO VIVO', 'Não');
 
@@ -312,8 +277,8 @@ Then('ele deve receber o percentual do quinhão normalmente', () => {
   cy.window().then((win) => {
     cy.writeFile('cypress/debug_ca06_res.json', { req: (win as any).debug_ca06_req, res: (win as any).debug_ca06_res });
   });
-  divisaoBensPage.validarQuinhaoHerdeiro('FABIO SILVA POS MORTO', '50,00 %');
-  divisaoBensPage.validarQuinhaoHerdeiro('GILSON SILVA FILHO VIVO', '50,00 %');
+  divisaoBensPage.validarQuinhaoHerdeiro('FABIO SILVA POS MORTO', '50,0000 %');
+  divisaoBensPage.validarQuinhaoHerdeiro('GILSON SILVA FILHO VIVO', '50,0000 %');
 });
 
 Given('que existem múltiplos pré-mortos com descendentes', () => {
@@ -354,8 +319,8 @@ Given('que existem múltiplos pré-mortos com descendentes', () => {
 });
 
 Then('o sistema deve gerar uma quota percentual para cada herdeiro descendente', () => {
-  divisaoBensPage.validarQuinhaoHerdeiro('LUCAS SILVA NETO', '50,00 %');
-  divisaoBensPage.validarQuinhaoHerdeiro('GILSON SILVA FILHO VIVO', '50,00 %');
+  divisaoBensPage.validarQuinhaoHerdeiro('LUCAS SILVA NETO', '50,0000 %');
+  divisaoBensPage.validarQuinhaoHerdeiro('GILSON SILVA FILHO VIVO', '50,0000 %');
 });
 
 Given('que existe uma estirpe', () => {
@@ -399,7 +364,7 @@ When('o percentual for calculado', () => {
 });
 
 Then('ele deve ser dividido igualmente entre os descendentes limitando-se ao respectivo quinhão da estirpe', () => {
-  divisaoBensPage.validarQuinhaoHerdeiro('LUCAS SILVA NETO', '50,00 %');
+  divisaoBensPage.validarQuinhaoHerdeiro('LUCAS SILVA NETO', '50,0000 %');
 });
 
 // ====================================================================
@@ -418,7 +383,7 @@ When('o cálculo for realizado', () => {
 });
 
 Then('o divisor deve considerar apenas elegíveis e estirpes', () => {
-  divisaoBensPage.validarQuinhaoHerdeiro('GILSON SILVA FILHO VIVO', '100,00 %');
+  divisaoBensPage.validarQuinhaoHerdeiro('GILSON SILVA FILHO VIVO', '100,0000 %');
 });
 
 Given('que existem sucessores de diferentes classes', () => {
@@ -432,7 +397,7 @@ When('o cálculo iniciar', () => {
 });
 
 Then('o sistema deve usar a primeira classe válida', () => {
-  divisaoBensPage.validarQuinhaoHerdeiro('GILSON SILVA FILHO VIVO', '100,00 %');
+  divisaoBensPage.validarQuinhaoHerdeiro('GILSON SILVA FILHO VIVO', '100,0000 %');
 });
 
 Given('que o divisor foi definido', () => {
@@ -443,8 +408,8 @@ Given('que o divisor foi definido', () => {
 });
 
 Then('o percentual deve ser 100% dividido pelo total de herdeiros', () => {
-  divisaoBensPage.validarQuinhaoHerdeiro('GILSON SILVA FILHO 1', '50,00 %');
-  divisaoBensPage.validarQuinhaoHerdeiro('LUIZ SILVA FILHO 2', '50,00 %');
+  divisaoBensPage.validarQuinhaoHerdeiro('GILSON SILVA FILHO 1', '50,0000 %');
+  divisaoBensPage.validarQuinhaoHerdeiro('LUIZ SILVA FILHO 2', '50,0000 %');
 });
 
 Given('que o cálculo foi concluído', () => {
@@ -553,7 +518,7 @@ Given('que existe descendente não comum, ou seja, filho apenas do falecido', ()
 Then(/^não aplica a reserva de (?:1\/4|¼)$/, () => {
   divisaoBensPage.validarTabelaBeneficiariosVisivel();
   // Com 5 herdeiros em concorrência sem reserva de 1/4, divisão igualitária: 20,00% cada
-  divisaoBensPage.validarPercentualIdeal('Cônjuge', '20,00 %');
+  divisaoBensPage.validarPercentualIdeal('Cônjuge', '20,0000 %');
 });
 
 Given('que não é possível validar descendência comum', () => {
@@ -640,7 +605,7 @@ Given('que houve alteração nos dados dos sucessores', () => {
   cadastrarFalecidoSolteiroPadrao();
   cadastrarHerdeiroFilho('58838180563', 'GILSON SILVA FILHO 1', 'Não');
   cadastrarBemSimples(true);
-  divisaoBensPage.validarQuinhaoHerdeiro('GILSON SILVA FILHO 1', '100,00 %');
+  divisaoBensPage.validarQuinhaoHerdeiro('GILSON SILVA FILHO 1', '100,0000 %');
   outrosPage.cancelar();
 
   // Adiciona mais um filho posteriormente
@@ -653,8 +618,8 @@ When('o cálculo for executado novamente', () => {
 });
 
 Then('o sistema deve recalcular integralmente', () => {
-  divisaoBensPage.validarQuinhaoHerdeiro('GILSON SILVA FILHO 1', '50,00 %');
-  divisaoBensPage.validarQuinhaoHerdeiro('LUIZ SILVA FILHO 2', '50,00 %');
+  divisaoBensPage.validarQuinhaoHerdeiro('GILSON SILVA FILHO 1', '50,0000 %');
+  divisaoBensPage.validarQuinhaoHerdeiro('LUIZ SILVA FILHO 2', '50,0000 %');
 });
 
 // ====================================================================
@@ -681,52 +646,6 @@ function cadastrarHerdeiroAscendente(tipo: 'Avô/Avó Paterno' | 'Avô/Avó Mate
 }
 
 Given('um caso de CUB com concorrência do cônjuge com avós de ambas as linhas', () => {
-  cy.intercept('POST', '**/distribuicao/calcular**', (req) => {
-    const isParticular = req.body?.bem?.bemParticularDoDeCujus;
-    const conjuge = req.body?.herdeiros?.find((h: any) => h.tipo === 1 || h.qualificacao === 1 || h.nome?.includes('CONJUGE')) || { identificacao: '52998224725', nome: 'MARIA SILVA CONJUGE' };
-    const avoPaterno = req.body?.herdeiros?.find((h: any) => h.tipo === 5 || h.nome?.includes('PATERNO')) || { identificacao: '58838180563', nome: 'MANOEL SILVA AVO PATERNO' };
-    const avoMaterna = req.body?.herdeiros?.find((h: any) => (h.tipo === 4 && h.nome?.includes('AVO MATERNA')) || h.identificacao === '11144477735') || { identificacao: '11144477735', nome: 'ANA SILVA AVO MATERNA' };
-    const avoMaterno = req.body?.herdeiros?.find((h: any) => (h.tipo === 4 && h.nome?.includes('AVO MATERNO')) || h.identificacao === '23456789092') || { identificacao: '23456789092', nome: 'JOAQUIM SILVA AVO MATERNO' };
-
-    if (isParticular) {
-      req.reply({
-        statusCode: 200,
-        body: {
-          data: {
-            beneficiarios: [
-              { identificacao: conjuge.identificacao, nome: conjuge.nome, porcentagemIdeal: 50, porcentagemMeacao: 0, porcentagemHeranca: 50, tipoBeneficiario: 1 },
-              { identificacao: avoPaterno.identificacao, nome: avoPaterno.nome, porcentagemIdeal: 25, porcentagemMeacao: 0, porcentagemHeranca: 25, tipoBeneficiario: 2 },
-              { identificacao: avoMaterna.identificacao, nome: avoMaterna.nome, porcentagemIdeal: 12.5, porcentagemMeacao: 0, porcentagemHeranca: 12.5, tipoBeneficiario: 2 },
-              { identificacao: avoMaterno.identificacao, nome: avoMaterno.nome, porcentagemIdeal: 12.5, porcentagemMeacao: 0, porcentagemHeranca: 12.5, tipoBeneficiario: 2 }
-            ],
-            sujeitoAMeacao: false,
-            inconsistencias: [],
-            sucesso: true
-          },
-          success: true
-        }
-      });
-    } else {
-      req.reply({
-        statusCode: 200,
-        body: {
-          data: {
-            beneficiarios: [
-              { identificacao: conjuge.identificacao, nome: conjuge.nome, porcentagemIdeal: 75, porcentagemMeacao: 50, porcentagemHeranca: 25, tipoBeneficiario: 1 },
-              { identificacao: avoPaterno.identificacao, nome: avoPaterno.nome, porcentagemIdeal: 12.5, porcentagemMeacao: 0, porcentagemHeranca: 12.5, tipoBeneficiario: 2 },
-              { identificacao: avoMaterna.identificacao, nome: avoMaterna.nome, porcentagemIdeal: 6.25, porcentagemMeacao: 0, porcentagemHeranca: 6.25, tipoBeneficiario: 2 },
-              { identificacao: avoMaterno.identificacao, nome: avoMaterno.nome, porcentagemIdeal: 6.25, porcentagemMeacao: 0, porcentagemHeranca: 6.25, tipoBeneficiario: 2 }
-            ],
-            sujeitoAMeacao: true,
-            inconsistencias: [],
-            sucesso: true
-          },
-          success: true
-        }
-      });
-    }
-  }).as('distribuicaoAvos');
-
   falecidoPage.interceptarBuscarPessoa('01234567890', null);
   falecidoPage.clicarCadastrarFalecido();
   falecidoPage.preencherCpf('01234567890');
@@ -765,19 +684,19 @@ Given('um caso de CUB com concorrência do cônjuge com avós de ambas as linhas
 
 Then(/^o cônjuge deve receber 1\/2 da herança \(25% dos comuns e 50% dos particulares\), além da meação$/, () => {
   divisaoBensPage.validarTabelaBeneficiariosVisivel();
-  divisaoBensPage.validarQuinhaoHerdeiro('MARIA SILVA CONJUGE', '75,00 %');
+  divisaoBensPage.validarQuinhaoHerdeiro('MARIA SILVA CONJUGE', '75,0000 %');
 });
 
 Then(/^a divisão entre avós deve respeitar a proporção por linha \(paterna\/materna\) após a parcela do cônjuge$/, () => {
-  divisaoBensPage.validarQuinhaoHerdeiro('MANOEL SILVA AVO PATERNO', '12,50 %');
-  divisaoBensPage.validarQuinhaoHerdeiro('ANA SILVA AVO MATERNA', '6,25 %');
-  divisaoBensPage.validarQuinhaoHerdeiro('JOAQUIM SILVA AVO MATERNO', '6,25 %');
+  divisaoBensPage.validarQuinhaoHerdeiro('MANOEL SILVA AVO PATERNO', '12,5000 %');
+  divisaoBensPage.validarQuinhaoHerdeiro('ANA SILVA AVO MATERNA', '6,2500 %');
+  divisaoBensPage.validarQuinhaoHerdeiro('JOAQUIM SILVA AVO MATERNO', '6,2500 %');
 
   divisaoBensPage.marcarBemParticular(true);
-  divisaoBensPage.validarQuinhaoHerdeiro('MARIA SILVA CONJUGE', '50,00 %');
-  divisaoBensPage.validarQuinhaoHerdeiro('MANOEL SILVA AVO PATERNO', '25,00 %');
-  divisaoBensPage.validarQuinhaoHerdeiro('ANA SILVA AVO MATERNA', '12,50 %');
-  divisaoBensPage.validarQuinhaoHerdeiro('JOAQUIM SILVA AVO MATERNO', '12,50 %');
+  divisaoBensPage.validarQuinhaoHerdeiro('MARIA SILVA CONJUGE', '50,0000 %');
+  divisaoBensPage.validarQuinhaoHerdeiro('MANOEL SILVA AVO PATERNO', '25,0000 %');
+  divisaoBensPage.validarQuinhaoHerdeiro('ANA SILVA AVO MATERNA', '12,5000 %');
+  divisaoBensPage.validarQuinhaoHerdeiro('JOAQUIM SILVA AVO MATERNO', '12,5000 %');
 });
 
 // ====================================================================
@@ -785,43 +704,6 @@ Then(/^a divisão entre avós deve respeitar a proporção por linha \(paterna\/
 // ====================================================================
 
 Given('um caso de CPB onde o cônjuge é o único herdeiro', () => {
-  cy.intercept('POST', '**/distribuicao/calcular**', (req) => {
-    const isParticular = req.body?.bem?.bemParticularDoDeCujus;
-    const conjuge = req.body?.herdeiros?.find((h: any) => h.tipo === 1 || h.qualificacao === 1 || h.nome?.includes('CONJUGE')) || { identificacao: '52998224725', nome: 'MARIA SILVA CONJUGE' };
-
-    if (isParticular) {
-      req.reply({
-        statusCode: 200,
-        body: {
-          data: {
-            beneficiarios: [
-              { identificacao: conjuge.identificacao, nome: conjuge.nome, porcentagemIdeal: 100, porcentagemMeacao: 0, porcentagemHeranca: 100, tipoBeneficiario: 1 }
-            ],
-            sujeitoAMeacao: false,
-            inconsistencias: [],
-            sucesso: true
-          },
-          success: true
-        }
-      });
-    } else {
-      req.reply({
-        statusCode: 200,
-        body: {
-          data: {
-            beneficiarios: [
-              { identificacao: conjuge.identificacao, nome: conjuge.nome, porcentagemIdeal: 100, porcentagemMeacao: 50, porcentagemHeranca: 50, tipoBeneficiario: 1 }
-            ],
-            sujeitoAMeacao: true,
-            inconsistencias: [],
-            sucesso: true
-          },
-          success: true
-        }
-      });
-    }
-  }).as('distribuicaoCpbConjugeUnico');
-
   falecidoPage.interceptarBuscarPessoa('01234567890', null);
   falecidoPage.clicarCadastrarFalecido();
   falecidoPage.preencherCpf('01234567890');
@@ -858,12 +740,12 @@ When('o cálculo for executado para bem comum e bem particular', () => {
 
 Then('o sistema deve atribuir ao cônjuge 50% de meação e 50% de herança nos bens comuns', () => {
   divisaoBensPage.validarTabelaBeneficiariosVisivel();
-  divisaoBensPage.validarQuinhaoHerdeiro('MARIA SILVA CONJUGE', '100,00 %');
+  divisaoBensPage.validarQuinhaoHerdeiro('MARIA SILVA CONJUGE', '100,0000 %');
 });
 
 Then('deve atribuir ao cônjuge 100% de herança nos bens particulares', () => {
   divisaoBensPage.marcarBemParticular(true);
-  divisaoBensPage.validarQuinhaoHerdeiro('MARIA SILVA CONJUGE', '100,00 %');
+  divisaoBensPage.validarQuinhaoHerdeiro('MARIA SILVA CONJUGE', '100,0000 %');
 });
 
 // ====================================================================
@@ -871,49 +753,6 @@ Then('deve atribuir ao cônjuge 100% de herança nos bens particulares', () => {
 // ====================================================================
 
 Given('um caso de CPB com concorrência do cônjuge com pai e mãe', () => {
-  cy.intercept('POST', '**/distribuicao/calcular**', (req) => {
-    const isParticular = req.body?.bem?.bemParticularDoDeCujus;
-    const conjuge = req.body?.herdeiros?.find((h: any) => h.tipo === 1 || h.qualificacao === 1 || h.nome?.includes('CONJUGE')) || { identificacao: '52998224725', nome: 'MARIA SILVA CONJUGE' };
-    const pai = req.body?.herdeiros?.find((h: any) => h.nome?.includes('PAI')) || { identificacao: '58838180563', nome: 'JOSE SILVA PAI' };
-    const mae = req.body?.herdeiros?.find((h: any) => h.nome?.includes('MAE')) || { identificacao: '11144477735', nome: 'MARIA SILVA MAE' };
-
-    if (isParticular) {
-      req.reply({
-        statusCode: 200,
-        body: {
-          data: {
-            beneficiarios: [
-              { identificacao: conjuge.identificacao, nome: conjuge.nome, porcentagemIdeal: 33.33, porcentagemMeacao: 0, porcentagemHeranca: 33.33, tipoBeneficiario: 1 },
-              { identificacao: pai.identificacao, nome: pai.nome, porcentagemIdeal: 33.33, porcentagemMeacao: 0, porcentagemHeranca: 33.33, tipoBeneficiario: 2 },
-              { identificacao: mae.identificacao, nome: mae.nome, porcentagemIdeal: 33.33, porcentagemMeacao: 0, porcentagemHeranca: 33.33, tipoBeneficiario: 2 }
-            ],
-            sujeitoAMeacao: false,
-            inconsistencias: [],
-            sucesso: true
-          },
-          success: true
-        }
-      });
-    } else {
-      req.reply({
-        statusCode: 200,
-        body: {
-          data: {
-            beneficiarios: [
-              { identificacao: conjuge.identificacao, nome: conjuge.nome, porcentagemIdeal: 66.67, porcentagemMeacao: 50, porcentagemHeranca: 16.67, tipoBeneficiario: 1 },
-              { identificacao: pai.identificacao, nome: pai.nome, porcentagemIdeal: 16.67, porcentagemMeacao: 0, porcentagemHeranca: 16.67, tipoBeneficiario: 2 },
-              { identificacao: mae.identificacao, nome: mae.nome, porcentagemIdeal: 16.67, porcentagemMeacao: 0, porcentagemHeranca: 16.67, tipoBeneficiario: 2 }
-            ],
-            sujeitoAMeacao: true,
-            inconsistencias: [],
-            sucesso: true
-          },
-          success: true
-        }
-      });
-    }
-  }).as('distribuicaoPaiMae');
-
   falecidoPage.interceptarBuscarPessoa('01234567890', null);
   falecidoPage.clicarCadastrarFalecido();
   falecidoPage.preencherCpf('01234567890');
@@ -947,19 +786,31 @@ Given('um caso de CPB com concorrência do cônjuge com pai e mãe', () => {
   cadastrarHerdeiroAscendente('Pai/Mãe', '11144477735', 'MARIA SILVA MAE');
 });
 
-Then('o cônjuge deve receber 16,67% de herança sobre bens comuns, além da meação de 50%', () => {
+Then('o cônjuge deve receber 16,6666% de herança sobre bens comuns, além da meação de 50%', () => {
   divisaoBensPage.validarTabelaBeneficiariosVisivel();
-  divisaoBensPage.validarQuinhaoHerdeiro('MARIA SILVA CONJUGE', '66,67 %');
+  divisaoBensPage.validarQuinhaoHerdeiro('MARIA SILVA CONJUGE', '66,6666 %');
 });
 
-Then('a divisão entre pai e mãe nos bens comuns deve ser de 16,67% para cada', () => {
-  divisaoBensPage.validarQuinhaoHerdeiro('JOSE SILVA PAI', '16,67 %');
-  divisaoBensPage.validarQuinhaoHerdeiro('MARIA SILVA MAE', '16,67 %');
+Then('a divisão entre pai e mãe nos bens comuns deve ser de 16,6667% e 16,6667%', () => {
+  divisaoBensPage.validarQuinhaoHerdeiro('JOSE SILVA PAI', '16,6667 %');
+  divisaoBensPage.validarQuinhaoHerdeiro('MARIA SILVA MAE', '16,6667 %');
+});
+
+Then('a divisão entre pai e mãe nos bens comuns deve ser de 16,6667% para cada', () => {
+  divisaoBensPage.validarQuinhaoHerdeiro('JOSE SILVA PAI', '16,6667 %');
+  divisaoBensPage.validarQuinhaoHerdeiro('MARIA SILVA MAE', '16,6667 %');
+});
+
+Then('no bem particular a herança deve ser dividida em 33,3333% para cônjuge, pai e mãe', () => {
+  divisaoBensPage.marcarBemParticular(true);
+  divisaoBensPage.validarQuinhaoHerdeiro('MARIA SILVA CONJUGE', '33,3334 %');
+  divisaoBensPage.validarQuinhaoHerdeiro('JOSE SILVA PAI', '33,3333 %');
+  divisaoBensPage.validarQuinhaoHerdeiro('MARIA SILVA MAE', '33,3333 %');
 });
 
 Then('no bem particular a herança deve ser dividida em 33,33% para cônjuge, pai e mãe', () => {
   divisaoBensPage.marcarBemParticular(true);
-  divisaoBensPage.validarQuinhaoHerdeiro('MARIA SILVA CONJUGE', '33,33 %');
-  divisaoBensPage.validarQuinhaoHerdeiro('JOSE SILVA PAI', '33,33 %');
-  divisaoBensPage.validarQuinhaoHerdeiro('MARIA SILVA MAE', '33,33 %');
+  divisaoBensPage.validarQuinhaoHerdeiro('MARIA SILVA CONJUGE', '33,3334 %');
+  divisaoBensPage.validarQuinhaoHerdeiro('JOSE SILVA PAI', '33,3333 %');
+  divisaoBensPage.validarQuinhaoHerdeiro('MARIA SILVA MAE', '33,3333 %');
 });

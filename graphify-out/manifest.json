@@ -1,0 +1,512 @@
+{
+  ".cypress-cucumber-preprocessorrc.json": {
+    "mtime": 1775677631.0145187,
+    "ast_hash": "c87910128f8ed023771b906844a64902",
+    "semantic_hash": ""
+  },
+  "cypress.config.ts": {
+    "mtime": 1795522889.9164515,
+    "ast_hash": "f16efb70d3dc16df8dda24b9aa64b3c6",
+    "semantic_hash": ""
+  },
+  "cypress/debug_ca06.json": {
+    "mtime": 1792782083.0563803,
+    "ast_hash": "09da2ebad462042451e64cb1a443df12",
+    "semantic_hash": ""
+  },
+  "cypress/debug_ca06_res.json": {
+    "mtime": 1795526539.9247694,
+    "ast_hash": "99914b932bd37a50b983c5e7c90ae93b",
+    "semantic_hash": ""
+  },
+  "cypress/support/commands.ts": {
+    "mtime": 1775677694.7108786,
+    "ast_hash": "e4367d4115b8f1f82646424e890cde80",
+    "semantic_hash": ""
+  },
+  "cypress/support/e2e.ts": {
+    "mtime": 1794226880.9721484,
+    "ast_hash": "ec133f730006adeced0cc58369219f5d",
+    "semantic_hash": ""
+  },
+  "cypress/support/elements/distribuicao/pendentesDistribuicaoElements.ts": {
+    "mtime": 1793730465.7636046,
+    "ast_hash": "1473177dd90f48d451af465c32e6464a",
+    "semantic_hash": ""
+  },
+  "cypress/support/elements/guia/arquivosElements.ts": {
+    "mtime": 1792673132.309173,
+    "ast_hash": "2e1e9de63d384b1321972530c3db4448",
+    "semantic_hash": ""
+  },
+  "cypress/support/elements/guia/bens/divisaoBensElements.ts": {
+    "mtime": 1792767427.387972,
+    "ast_hash": "fec478980bdd9d4724d03565db0efd3e",
+    "semantic_hash": ""
+  },
+  "cypress/support/elements/guia/bens/empresaElements.ts": {
+    "mtime": 1792611941.0417242,
+    "ast_hash": "258ce2071bac146ed73f1afe546c9a51",
+    "semantic_hash": ""
+  },
+  "cypress/support/elements/guia/bens/equipamentoAgricolaElements.ts": {
+    "mtime": 1792611062.0518355,
+    "ast_hash": "fb68b58b1da43c83cf0e6a4a35d7e837",
+    "semantic_hash": ""
+  },
+  "cypress/support/elements/guia/bens/graosElements.ts": {
+    "mtime": 1792610456.9003909,
+    "ast_hash": "125fb6e4c8347eb7e2baf98afb13933b",
+    "semantic_hash": ""
+  },
+  "cypress/support/elements/guia/bens/numerariosElements.ts": {
+    "mtime": 1792609607.531181,
+    "ast_hash": "d63adbcb520c87c3dbb31586b1ac1ef0",
+    "semantic_hash": ""
+  },
+  "cypress/support/elements/guia/bens/outrosElements.ts": {
+    "mtime": 1792615234.3941388,
+    "ast_hash": "5ae5ab4949ec472b34eceb8cf7a3d7f8",
+    "semantic_hash": ""
+  },
+  "cypress/support/elements/guia/bens/ruralElements.ts": {
+    "mtime": 1792604841.4365318,
+    "ast_hash": "c0c5bb75e7a92edf6c6c0419b80854fb",
+    "semantic_hash": ""
+  },
+  "cypress/support/elements/guia/bens/semoventesElements.ts": {
+    "mtime": 1792612995.0347464,
+    "ast_hash": "d27e4ad2ac25f344a79fe320907184ad",
+    "semantic_hash": ""
+  },
+  "cypress/support/elements/guia/bens/titulosElements.ts": {
+    "mtime": 1792608489.4203775,
+    "ast_hash": "a194307a1d3966d7af5767043f9c9009",
+    "semantic_hash": ""
+  },
+  "cypress/support/elements/guia/bens/urbanoElements.ts": {
+    "mtime": 1792606794.8070395,
+    "ast_hash": "da8439501d953f3c97cbc46d33c5506b",
+    "semantic_hash": ""
+  },
+  "cypress/support/elements/guia/bens/veiculoElements.ts": {
+    "mtime": 1792614546.7139435,
+    "ast_hash": "568b05ff055197248397c3bf1089ebcd",
+    "semantic_hash": ""
+  },
+  "cypress/support/elements/guia/dados_gerais/dadosGeraisElements.ts": {
+    "mtime": 1792521813.7087843,
+    "ast_hash": "0a963549c93c0075511e4b83cf4ab186",
+    "semantic_hash": ""
+  },
+  "cypress/support/elements/guia/declaranteElements.ts": {
+    "mtime": 1792521802.2059271,
+    "ast_hash": "82792dc303e93655d17fdd5df107c3c9",
+    "semantic_hash": ""
+  },
+  "cypress/support/elements/guia/dividas/dividasElements.ts": {
+    "mtime": 1793208153.8583367,
+    "ast_hash": "c8904d8a9bab35be55f59576175980a5",
+    "semantic_hash": ""
+  },
+  "cypress/support/elements/guia/guiaElements.ts": {
+    "mtime": 1792699080.5318353,
+    "ast_hash": "91d7ec8c5c673b5e8c6e79015c6b663d",
+    "semantic_hash": ""
+  },
+  "cypress/support/elements/guia/pessoas/advogadoElements.ts": {
+    "mtime": 1792526203.8698404,
+    "ast_hash": "67be243fdeb3196bcf9ca69a3c81aef2",
+    "semantic_hash": ""
+  },
+  "cypress/support/elements/guia/pessoas/conjugeElements.ts": {
+    "mtime": 1792521840.0852726,
+    "ast_hash": "2a2c23affa7f90f578ec4d88eb3a2eff",
+    "semantic_hash": ""
+  },
+  "cypress/support/elements/guia/pessoas/doadorElements.ts": {
+    "mtime": 1792586727.6498184,
+    "ast_hash": "22e1f5bb5c9dec87f8c01d7545f2fd22",
+    "semantic_hash": ""
+  },
+  "cypress/support/elements/guia/pessoas/donatarioElements.ts": {
+    "mtime": 1792586976.1650233,
+    "ast_hash": "37030f0a45cebf600851bdaf81cad3db",
+    "semantic_hash": ""
+  },
+  "cypress/support/elements/guia/pessoas/falecidoElements.ts": {
+    "mtime": 1792521830.6478038,
+    "ast_hash": "24026a462577755cb99c897784eee147",
+    "semantic_hash": ""
+  },
+  "cypress/support/elements/guia/pessoas/herdeiroElements.ts": {
+    "mtime": 1792781608.2380862,
+    "ast_hash": "6003d3273f1f8438e245431fc1afd746",
+    "semantic_hash": ""
+  },
+  "cypress/support/elements/guia/pessoas/inventarianteElements.ts": {
+    "mtime": 1792526127.026648,
+    "ast_hash": "ec7fa7a4f8ea3a4b01e870481cf99a44",
+    "semantic_hash": ""
+  },
+  "cypress/support/elements/guia/pessoas/pessoasElements.ts": {
+    "mtime": 1792521822.036024,
+    "ast_hash": "d105670dbc889d1d151d347966599d7b",
+    "semantic_hash": ""
+  },
+  "cypress/support/elements/guia/pessoas/separandaElements.ts": {
+    "mtime": 1792591516.4259417,
+    "ast_hash": "3fea2a71376f79cc685d273cfbfaa12a",
+    "semantic_hash": ""
+  },
+  "cypress/support/elements/guia/pessoas/separandoElements.ts": {
+    "mtime": 1792591507.0950089,
+    "ast_hash": "4f523ceed6241e57e56153f9212f18f2",
+    "semantic_hash": ""
+  },
+  "cypress/support/elements/login/loginElements.ts": {
+    "mtime": 1792521788.6396258,
+    "ast_hash": "a78f6e78e41c78de0d9ae8d35d18c2bb",
+    "semantic_hash": ""
+  },
+  "cypress/support/elements/parametros/aliquotasElements.ts": {
+    "mtime": 1795534310.3950331,
+    "ast_hash": "3ca6d1c4df80a5202aa7b051b22d6d45",
+    "semantic_hash": ""
+  },
+  "cypress/support/pageobjects/base/parametros/aliquotasPage.ts": {
+    "mtime": 1795534349.5785453,
+    "ast_hash": "f7e1f1732cc1bd58880a062fd8c7d0b5",
+    "semantic_hash": ""
+  },
+  "cypress/support/pageobjects/distribuicao/pendentesDistribuicaoPage.ts": {
+    "mtime": 1794247457.5237992,
+    "ast_hash": "3b7909dfc5024a149d8a94cee5988183",
+    "semantic_hash": ""
+  },
+  "cypress/support/pageobjects/especificos/parametros/aliquotasProgressivasPage.ts": {
+    "mtime": 1795534567.7946196,
+    "ast_hash": "0495b198c56610d1f821a6a2de5907ef",
+    "semantic_hash": ""
+  },
+  "cypress/support/pageobjects/guia/arquivosPage.ts": {
+    "mtime": 1792693735.7752025,
+    "ast_hash": "c6d272ddeb12c335a5333ed946617925",
+    "semantic_hash": ""
+  },
+  "cypress/support/pageobjects/guia/bens/divisaoBensPage.ts": {
+    "mtime": 1792787888.557377,
+    "ast_hash": "782fc3a137078d84d76d061d26873402",
+    "semantic_hash": ""
+  },
+  "cypress/support/pageobjects/guia/bens/empresaPage.ts": {
+    "mtime": 1792679643.8484468,
+    "ast_hash": "a092ea4b8d6a3e2a184e08ccb49243db",
+    "semantic_hash": ""
+  },
+  "cypress/support/pageobjects/guia/bens/equipamentoAgricolaPage.ts": {
+    "mtime": 1792611080.0924165,
+    "ast_hash": "415d2903166d96a50ca91682174eddb0",
+    "semantic_hash": ""
+  },
+  "cypress/support/pageobjects/guia/bens/graosPage.ts": {
+    "mtime": 1792610470.2719464,
+    "ast_hash": "5bef8a3f37b896bfcf779c04e56f53f4",
+    "semantic_hash": ""
+  },
+  "cypress/support/pageobjects/guia/bens/numerariosPage.ts": {
+    "mtime": 1792609950.1552618,
+    "ast_hash": "ec65c3646dcc79e23f7a3de87bdd2cb9",
+    "semantic_hash": ""
+  },
+  "cypress/support/pageobjects/guia/bens/outrosPage.ts": {
+    "mtime": 1793723969.1276813,
+    "ast_hash": "f108b32042320b8599c38b754bc5f915",
+    "semantic_hash": ""
+  },
+  "cypress/support/pageobjects/guia/bens/ruralPage.ts": {
+    "mtime": 1792604850.3500094,
+    "ast_hash": "eb36d290b0f3f39507cdf85c120112c5",
+    "semantic_hash": ""
+  },
+  "cypress/support/pageobjects/guia/bens/semoventesPage.ts": {
+    "mtime": 1792613636.2597325,
+    "ast_hash": "c36079716bd8bb613cc39520a2da9dc5",
+    "semantic_hash": ""
+  },
+  "cypress/support/pageobjects/guia/bens/titulosPage.ts": {
+    "mtime": 1792608512.1569128,
+    "ast_hash": "a9b65804c5add0262f821e76811c4314",
+    "semantic_hash": ""
+  },
+  "cypress/support/pageobjects/guia/bens/urbanoPage.ts": {
+    "mtime": 1793728864.3775449,
+    "ast_hash": "8820ed090753028069a4f5d74453570e",
+    "semantic_hash": ""
+  },
+  "cypress/support/pageobjects/guia/bens/veiculoPage.ts": {
+    "mtime": 1792614570.4314125,
+    "ast_hash": "94019cbf79e7902f5d1702a115e05451",
+    "semantic_hash": ""
+  },
+  "cypress/support/pageobjects/guia/dados_gerais/dadosGeraisPage.ts": {
+    "mtime": 1792693654.8295379,
+    "ast_hash": "c8332773bbafbe93eeb0b8ca7bf97022",
+    "semantic_hash": ""
+  },
+  "cypress/support/pageobjects/guia/declarantePage.ts": {
+    "mtime": 1792680224.2788303,
+    "ast_hash": "6b5fa6df4c1d7700749856f56ab9181d",
+    "semantic_hash": ""
+  },
+  "cypress/support/pageobjects/guia/dividas/dividasPage.ts": {
+    "mtime": 1793728864.3970923,
+    "ast_hash": "f9a9efc4d32f8b6a1ddae20e33f73cde",
+    "semantic_hash": ""
+  },
+  "cypress/support/pageobjects/guia/guiaPage.ts": {
+    "mtime": 1792701462.828858,
+    "ast_hash": "10c9a151935c92ab4117c17efc489601",
+    "semantic_hash": ""
+  },
+  "cypress/support/pageobjects/guia/pessoas/advogadoPage.ts": {
+    "mtime": 1792526605.4032102,
+    "ast_hash": "e8cba0768c06b5dae8ae539dc7b8c317",
+    "semantic_hash": ""
+  },
+  "cypress/support/pageobjects/guia/pessoas/conjugePage.ts": {
+    "mtime": 1792521927.820203,
+    "ast_hash": "027256c621e40a7fc3575e2d5bb7990d",
+    "semantic_hash": ""
+  },
+  "cypress/support/pageobjects/guia/pessoas/doadorPage.ts": {
+    "mtime": 1792586994.2842429,
+    "ast_hash": "d9a309d7576045b1be8b59c3439d3e6d",
+    "semantic_hash": ""
+  },
+  "cypress/support/pageobjects/guia/pessoas/donatarioPage.ts": {
+    "mtime": 1792587004.5399861,
+    "ast_hash": "c47d6dde3cd3f2a2c8706caebbdbbc53",
+    "semantic_hash": ""
+  },
+  "cypress/support/pageobjects/guia/pessoas/falecidoPage.ts": {
+    "mtime": 1793128507.1284704,
+    "ast_hash": "a5bab44388d11ad5624c7b9046e1e45a",
+    "semantic_hash": ""
+  },
+  "cypress/support/pageobjects/guia/pessoas/herdeiroPage.ts": {
+    "mtime": 1792787915.859537,
+    "ast_hash": "702e49af3f1956ea4d754ea8435c34d7",
+    "semantic_hash": ""
+  },
+  "cypress/support/pageobjects/guia/pessoas/inventariantePage.ts": {
+    "mtime": 1792526139.1809514,
+    "ast_hash": "99f13499ab7d75ef5dfb8dd229f04dff",
+    "semantic_hash": ""
+  },
+  "cypress/support/pageobjects/guia/pessoas/pessoasPage.ts": {
+    "mtime": 1793128535.7586906,
+    "ast_hash": "47284ea34e95667ea320faaa8222e0e1",
+    "semantic_hash": ""
+  },
+  "cypress/support/pageobjects/guia/pessoas/separandaPage.ts": {
+    "mtime": 1792591545.41353,
+    "ast_hash": "502189d80ec45a8fb581a04e31308929",
+    "semantic_hash": ""
+  },
+  "cypress/support/pageobjects/guia/pessoas/separandoPage.ts": {
+    "mtime": 1792591530.202538,
+    "ast_hash": "b1569b7d48a838968c7733a52a466e4c",
+    "semantic_hash": ""
+  },
+  "cypress/support/pageobjects/login/loginPage.ts": {
+    "mtime": 1792521849.259668,
+    "ast_hash": "49928e0182891aa17254b1c5a38e47d2",
+    "semantic_hash": ""
+  },
+  "cypress/support/steps/cucumberHooks.ts": {
+    "mtime": 1793815607.1088722,
+    "ast_hash": "237ce86f542b1017d1cbdff06b24504d",
+    "semantic_hash": ""
+  },
+  "cypress/support/steps/distribuicao/pendentesDistribuicaoSteps.ts": {
+    "mtime": 1794485930.5804033,
+    "ast_hash": "8a8201289f726ebb2dec99f68d972cd0",
+    "semantic_hash": ""
+  },
+  "cypress/support/steps/guia/arquivosSteps.ts": {
+    "mtime": 1792672738.4455216,
+    "ast_hash": "6ac9483ee0f91fe699203c2194156e3f",
+    "semantic_hash": ""
+  },
+  "cypress/support/steps/guia/bens/calculoQuinhoesSteps.ts": {
+    "mtime": 1795526122.848196,
+    "ast_hash": "bb0ff4d1d379625e474d8b37dffe9bef",
+    "semantic_hash": ""
+  },
+  "cypress/support/steps/guia/bens/divisaoBensSteps.ts": {
+    "mtime": 1793725122.533808,
+    "ast_hash": "be8cfdae9b81dcd55d83c93c62d259dc",
+    "semantic_hash": ""
+  },
+  "cypress/support/steps/guia/bens/empresaSteps.ts": {
+    "mtime": 1792611987.0060313,
+    "ast_hash": "9450d561f332ffbf5ace42d39cee1565",
+    "semantic_hash": ""
+  },
+  "cypress/support/steps/guia/bens/equipamentoAgricolaSteps.ts": {
+    "mtime": 1792611095.4859948,
+    "ast_hash": "6ac0c2be65628ca7f561d6b7e29f5bf6",
+    "semantic_hash": ""
+  },
+  "cypress/support/steps/guia/bens/graosSteps.ts": {
+    "mtime": 1792610479.863979,
+    "ast_hash": "5ef9ba65e9c46fa6c3bd9ebb3401ac2a",
+    "semantic_hash": ""
+  },
+  "cypress/support/steps/guia/bens/numerariosSteps.ts": {
+    "mtime": 1792609936.2230291,
+    "ast_hash": "1d61561b91affec03aeb0539440ff80e",
+    "semantic_hash": ""
+  },
+  "cypress/support/steps/guia/bens/outrosSteps.ts": {
+    "mtime": 1792615430.801828,
+    "ast_hash": "2a84147867066ca522d058c9b5a86e96",
+    "semantic_hash": ""
+  },
+  "cypress/support/steps/guia/bens/ruralSteps.ts": {
+    "mtime": 1792603615.7313032,
+    "ast_hash": "42590349d0bdaca257d303632e96ab90",
+    "semantic_hash": ""
+  },
+  "cypress/support/steps/guia/bens/semoventesSteps.ts": {
+    "mtime": 1792613868.6722026,
+    "ast_hash": "ca24d5118dea0fc934e543009ba4d9cb",
+    "semantic_hash": ""
+  },
+  "cypress/support/steps/guia/bens/titulosSteps.ts": {
+    "mtime": 1792608529.7031636,
+    "ast_hash": "1eb2c5802b3048f8958cdce223b2d2a9",
+    "semantic_hash": ""
+  },
+  "cypress/support/steps/guia/bens/urbanoSteps.ts": {
+    "mtime": 1792606862.5347817,
+    "ast_hash": "17275d5c7933ca4ba74b72e4e6acd94e",
+    "semantic_hash": ""
+  },
+  "cypress/support/steps/guia/bens/veiculoSteps.ts": {
+    "mtime": 1792614586.0299625,
+    "ast_hash": "67685503349f0281c11678ad60010968",
+    "semantic_hash": ""
+  },
+  "cypress/support/steps/guia/dados_gerais/dadosGeraisSteps.ts": {
+    "mtime": 1792521975.119603,
+    "ast_hash": "4ef23cbc0daacc737319e145fe02f28e",
+    "semantic_hash": ""
+  },
+  "cypress/support/steps/guia/declaranteSteps.ts": {
+    "mtime": 1792521957.572054,
+    "ast_hash": "ecad8c4c4f20736a61974b23bd6531ec",
+    "semantic_hash": ""
+  },
+  "cypress/support/steps/guia/dividas/dividasSteps.ts": {
+    "mtime": 1793208832.692314,
+    "ast_hash": "b10e9b7b15050baad2d1a104e8941bab",
+    "semantic_hash": ""
+  },
+  "cypress/support/steps/guia/guiaSteps.ts": {
+    "mtime": 1792693766.395422,
+    "ast_hash": "560b09ea056759b30b80e05542c883b0",
+    "semantic_hash": ""
+  },
+  "cypress/support/steps/guia/pessoas/advogadoSteps.ts": {
+    "mtime": 1792526230.547891,
+    "ast_hash": "cc190a047ae27a44a870720638869d3d",
+    "semantic_hash": ""
+  },
+  "cypress/support/steps/guia/pessoas/conjugeSteps.ts": {
+    "mtime": 1792522014.2147608,
+    "ast_hash": "2e58f634195717c1adbaff0c1d35ec67",
+    "semantic_hash": ""
+  },
+  "cypress/support/steps/guia/pessoas/doadorSteps.ts": {
+    "mtime": 1792589198.0609696,
+    "ast_hash": "8d68df30bc2eae8ac0cd1524da1385ef",
+    "semantic_hash": ""
+  },
+  "cypress/support/steps/guia/pessoas/donatarioSteps.ts": {
+    "mtime": 1792590620.3808815,
+    "ast_hash": "1d2e3b64367ced820b2f987b48a2f1ab",
+    "semantic_hash": ""
+  },
+  "cypress/support/steps/guia/pessoas/falecidoSteps.ts": {
+    "mtime": 1792523035.029111,
+    "ast_hash": "4a53f634e95d244f64c9c7c5001c9df7",
+    "semantic_hash": ""
+  },
+  "cypress/support/steps/guia/pessoas/herdeiroSteps.ts": {
+    "mtime": 1792583220.4602318,
+    "ast_hash": "dc6c52c40223de7639673db828d79af0",
+    "semantic_hash": ""
+  },
+  "cypress/support/steps/guia/pessoas/inventarianteSteps.ts": {
+    "mtime": 1792526154.2090564,
+    "ast_hash": "83c35b77dc5cfe171109aef7417c1969",
+    "semantic_hash": ""
+  },
+  "cypress/support/steps/guia/pessoas/pessoasSteps.ts": {
+    "mtime": 1792521983.326173,
+    "ast_hash": "00ef9ef2bbdf51269ae4c0e9284bf665",
+    "semantic_hash": ""
+  },
+  "cypress/support/steps/guia/pessoas/separandaSteps.ts": {
+    "mtime": 1792591576.0712698,
+    "ast_hash": "78da9ec63fe78a69b2fcd20dd9cd75b0",
+    "semantic_hash": ""
+  },
+  "cypress/support/steps/guia/pessoas/separandoSteps.ts": {
+    "mtime": 1792591560.2964022,
+    "ast_hash": "78d2c5d9e067613dd195187c865daa09",
+    "semantic_hash": ""
+  },
+  "cypress/support/steps/login/loginSteps.ts": {
+    "mtime": 1792521937.2901964,
+    "ast_hash": "a6dfc895165a2ca1e3da2c8dfc6ed076",
+    "semantic_hash": ""
+  },
+  "cypress/support/steps/parametros/aliquotasSteps.ts": {
+    "mtime": 1795534444.8319821,
+    "ast_hash": "45e535117d45400d4e6a2260357eb161",
+    "semantic_hash": ""
+  },
+  "cypress/support/utils/guiaDataFactory.ts": {
+    "mtime": 1794411687.8536408,
+    "ast_hash": "cb6cffbfcf004708b2b7d728f5fd0f5c",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1775763900.270185,
+    "ast_hash": "7377b058e2475492cfddfb958cead00d",
+    "semantic_hash": ""
+  },
+  "tsconfig.json": {
+    "mtime": 1775677619.1613789,
+    "ast_hash": "75ae9fb6c34eeb8da4fb58e99b8616ac",
+    "semantic_hash": ""
+  },
+  ".agents/rules/analise-codigo-fonte-itcd.md": {
+    "mtime": 1792765969.626686,
+    "ast_hash": "882b66eb2f6555b906e5dfbdfc580250",
+    "semantic_hash": ""
+  },
+  "GEMINI.md": {
+    "mtime": 1792504360.164362,
+    "ast_hash": "2a0bc34d10c8bbda7dc5b9cf76b67e42",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1775759342.7084024,
+    "ast_hash": "7284442da167925d959e5e8050b4754d",
+    "semantic_hash": ""
+  }
+}

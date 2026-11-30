@@ -172,7 +172,7 @@ Funcionalidade: US – Cálculo de Quinhões Individualizado
   Cenário: Concorrência do cônjuge com pai e mãe sob regime de comunhão parcial de bens
     Dado um caso de CPB com concorrência do cônjuge com pai e mãe
     Quando o cálculo for executado para bem comum e bem particular
-    Então o cônjuge deve receber 16,67% de herança sobre bens comuns, além da meação de 50%
-    E a divisão entre pai e mãe nos bens comuns deve ser de 16,67% para cada
-    E no bem particular a herança deve ser dividida em 33,33% para cônjuge, pai e mãe
+    Então o cônjuge deve receber 16,6666% de herança sobre bens comuns, além da meação de 50%
+    E a divisão entre pai e mãe nos bens comuns deve ser de 16,6667% e 16,6667%
+    E no bem particular a herança deve ser dividida em 33,3333% para cônjuge, pai e mãe
     
